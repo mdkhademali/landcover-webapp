@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "ndvi": 0.3,
+        "class": "Vegetation"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [90.376, 23.755]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ndvi": 0.2,
+        "class": "Water"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [90.386, 23.765]
+      }
+    }
+  ]
+}

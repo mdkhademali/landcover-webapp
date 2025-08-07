@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NDVI Web App</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        #map { height: 500px; width: 90%; margin: auto; margin-top: 20px; }
+        button { padding: 10px 15px; font-size: 16px; cursor: pointer; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2>NDVI & Land Cover Classification</h2>
+    <button onclick="runAnalysis()">Run Analysis</button>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        function runAnalysis() {
+            fetch('/analyze')
+                .then(res => res.json())
+                .then(data => {
+                    const map = L.map('map').setView([23.75, 90.37], 12);
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+                    L.geoJSON(data, {
+                        pointToLayer: function (feature, latlng) {
+                            const color = feature.properties.class === "Water" ? "blue" :
+                                          feature.properties.class === "Vegetation" ? "green" : "darkgreen";
+                            return L.circleMarker(latlng, {
+                                radius: 8,
+                                fillColor: color,
+                                fillOpacity: 0.7,
+                                color: "#000",
+                                weight: 1
+                            }).bindPopup(`NDVI: ${feature.properties.ndvi.toFixed(2)}<br>Class: ${feature.properties.class}`);
+                        }
+                    }).addTo(map);
+                });
+        }
+    </script>
+</body>
+</html>
